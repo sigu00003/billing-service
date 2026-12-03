@@ -21,7 +21,7 @@ public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBas
         System.out.println("Request erhalten");
 
         log.info ("createInvoice request received {}", request);
-        log.info("calculate price...");
+        log.info("calculate price");
 
         BigDecimal fee = BillingService.calculateRegistrationFee(
                 request.getOwner(),
@@ -29,6 +29,8 @@ public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBas
                 request.getEndLocation());
 
         String status = fee.compareTo(BigDecimal.ZERO) == 0 ? "PAID" : "ISSUED";
+
+        log.info("send bill");
 
         InvoiceResponse response = InvoiceResponse.newBuilder()
                 .setBillId(UUID.randomUUID().toString())
